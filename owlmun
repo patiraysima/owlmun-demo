@@ -1,97 +1,240 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Başvuru Formu</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>owlmun - Başvuru</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      margin: 0;
-      padding: 0;
+    :root{
+      --bg:#000000;            /* siyah */
+      --accent:#b30000;        /* koyu kırmızı */
+      --gold:#d4af37;          /* açık altın */
+      --card:#0f0f0f;
     }
-    .container {
-      width: 400px;
-      margin: 50px auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #110000 100%);
+      color:var(--gold);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
     }
-    h1 {
-      text-align: center;
-      color: #333;
+
+    .wrap{
+      width:100%;
+      max-width:760px;
+      border-radius:12px;
+      background:linear-gradient(180deg,var(--card), #120000);
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+      overflow:hidden;
+      border:2px solid rgba(179,0,0,0.12);
+      display:flex;
+      gap:0;
     }
-    label {
-      display: block;
-      margin: 10px 0 5px;
-      font-weight: bold;
+
+    .left{
+      flex:1;
+      padding:28px;
+      background:linear-gradient(90deg, rgba(179,0,0,0.08), transparent);
     }
-    input, textarea, select {
-      width: 100%;
-      padding: 8px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 14px;
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:18px;
     }
-    button {
-      width: 100%;
-      padding: 10px;
-      background: darkblue;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      cursor: pointer;
+    .logo{
+      width:64px;height:64px;border-radius:10px;
+      background:var(--accent);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(179,0,0,0.18);
     }
-    button:hover {
-      background: navy;
+    h1{ margin:0; color:var(--gold); font-size:22px; letter-spacing:1px; }
+    p.lead{ margin:8px 0 20px; color:rgba(212,175,55,0.95) }
+
+    form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
     }
-    .success {
-      color: green;
-      text-align: center;
-      display: none;
+    form .full{ grid-column:1/-1; }
+    label{ display:block; font-size:13px; margin-bottom:6px; color:var(--gold); opacity:0.95; }
+    input, textarea, select{
+      width:100%;
+      padding:10px 12px;
+      background:transparent;
+      border:1px solid rgba(212,175,55,0.15);
+      border-radius:8px;
+      color:var(--gold);
+      font-size:14px;
+      outline:none;
+    }
+    textarea{ min-height:110px; resize:vertical; }
+
+    .actions{ grid-column:1/-1; display:flex; gap:10px; align-items:center; }
+    button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:12px 16px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(179,0,0,0.18);
+    }
+    button.secondary{
+      background:transparent;
+      border:1px solid rgba(212,175,55,0.12);
+      color:var(--gold);
+    }
+
+    .right{
+      width:320px;
+      padding:28px;
+      border-left:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(0deg, rgba(179,0,0,0.02), transparent);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+    }
+    .owl-title{
+      font-size:36px;
+      letter-spacing:2px;
+      font-weight:800;
+      color:var(--gold);
+      margin:0;
+    }
+    .desc{ color:rgba(212,175,55,0.95); text-align:center; font-size:14px; }
+
+    .notice{ font-size:13px; color:rgba(212,175,55,0.85); text-align:center; padding-top:6px; }
+    .success{ display:none; color:#9adf9a; font-weight:700; margin-top:8px; text-align:center; }
+
+    @media (max-width:840px){
+      .wrap{ flex-direction:column; }
+      .right{ width:100%; border-left:none; border-top:1px solid rgba(255,255,255,0.03); }
+      form{ grid-template-columns:1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Başvuru Formu</h1>
-    <form id="applicationForm">
-      <label>Ad Soyad</label>
-      <input type="text" name="name" required>
+  <div class="wrap" role="main">
+    <div class="left">
+      <div class="brand">
+        <div class="logo">OW</div>
+        <div>
+          <h1>owlmun</h1>
+          <p class="lead">Başvuru yapmak için formu doldurun. Gönderdikten sonra oluşturulan Google Dokümanına yönlendirileceksiniz.</p>
+        </div>
+      </div>
 
-      <label>Email</label>
-      <input type="email" name="email" required>
+      <form id="appForm" autocomplete="off">
+        <div>
+          <label for="name">Ad Soyad</label>
+          <input id="name" name="name" required placeholder="Ad Soyad">
+        </div>
 
-      <label>Telefon</label>
-      <input type="tel" name="phone" required>
+        <div>
+          <label for="email">E-posta</label>
+          <input id="email" name="email" type="email" required placeholder="mail@ornek.com">
+        </div>
 
-      <label>Pozisyon</label>
-      <select name="position" required>
-        <option value="">Seçiniz</option>
-        <option value="stajyer">Stajyer</option>
-        <option value="ekip">Ekip Üyesi</option>
-        <option value="lider">Lider</option>
-      </select>
+        <div>
+          <label for="phone">Telefon</label>
+          <input id="phone" name="phone" placeholder="+90 5xx xxx xx xx">
+        </div>
 
-      <label>Kendinizi Tanıtın</label>
-      <textarea name="about" rows="4"></textarea>
+        <div>
+          <label for="position">Pozisyon</label>
+          <select id="position" name="position" required>
+            <option value="">Seçiniz</option>
+            <option value="stajyer">Stajyer</option>
+            <option value="ekip">Ekip Üyesi</option>
+            <option value="lider">Lider</option>
+          </select>
+        </div>
 
-      <button type="submit">Gönder</button>
-    </form>
-    <p class="success">✅ Başvurunuz alınmıştır. Teşekkürler!</p>
+        <div class="full">
+          <label for="about">Kendinizi tanıtın</label>
+          <textarea id="about" name="about" placeholder="Kısa bir tanıtım yazısı..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Başvur</button>
+          <button type="button" class="secondary" id="resetBtn">Temizle</button>
+        </div>
+
+        <p class="notice full">Gönderdiğinizde yeni bir Google Dokümanı oluşturulacak ve o dokümana yönlendirileceksiniz.</p>
+        <p class="success full" id="successMsg">Başarıyla gönderildi. Yönlendiriliyorsunuz...</p>
+      </form>
+    </div>
+
+    <div class="right">
+      <h2 class="owl-title">owlmun</h2>
+      <p class="desc">Kısa, şık ve güvenli başvuru sayfası. Tasarım: kırmızı &amp; siyah, yazı rengi: açık altın.</p>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById("applicationForm");
-    const successMsg = document.querySelector(".success");
+    // --- BURAYA Apps Script Web App URL'ini yapıştır ---
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL_HERE"; // örn: https://script.google.com/macros/s/AKfycb.../exec
 
-    form.addEventListener("submit", function(e) {
-      e.preventDefault(); // sayfanın yenilenmesini engeller
-      successMsg.style.display = "block";
-      form.reset();
+    const form = document.getElementById("appForm");
+    const successMsg = document.getElementById("successMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    resetBtn.addEventListener("click", () => form.reset());
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        position: form.position.value,
+        about: form.about.value.trim()
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error("Sunucu hatası");
+
+        const data = await res.json(); // {status:'ok', docUrl: 'https://...'}
+
+        if (data && data.docUrl) {
+          successMsg.style.display = "block";
+          // kısa bekleme, sonra yönlendir
+          setTimeout(() => {
+            window.location.href = data.docUrl;
+          }, 700);
+        } else {
+          alert("Beklenmeyen cevap. Lütfen daha sonra tekrar deneyin.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Gönderim başarısız: " + (err.message || "Hata"));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Başvur";
+      }
     });
   </script>
 </body>
