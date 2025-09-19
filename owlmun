@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Başvuru Formu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: darkblue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: navy;
+    }
+    .success {
+      color: green;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Başvuru Formu</h1>
+    <form id="applicationForm">
+      <label>Ad Soyad</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Telefon</label>
+      <input type="tel" name="phone" required>
+
+      <label>Pozisyon</label>
+      <select name="position" required>
+        <option value="">Seçiniz</option>
+        <option value="stajyer">Stajyer</option>
+        <option value="ekip">Ekip Üyesi</option>
+        <option value="lider">Lider</option>
+      </select>
+
+      <label>Kendinizi Tanıtın</label>
+      <textarea name="about" rows="4"></textarea>
+
+      <button type="submit">Gönder</button>
+    </form>
+    <p class="success">✅ Başvurunuz alınmıştır. Teşekkürler!</p>
+  </div>
+
+  <script>
+    const form = document.getElementById("applicationForm");
+    const successMsg = document.querySelector(".success");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); // sayfanın yenilenmesini engeller
+      successMsg.style.display = "block";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
